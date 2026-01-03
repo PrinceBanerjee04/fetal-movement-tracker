@@ -98,6 +98,7 @@ eas build -p android --profile preview
 
 ## 📁 Project Structure
 
+```
 app/
  ├── _layout.tsx        // Global navigation & headers
  ├── index.tsx          // Home Screen
@@ -105,3 +106,4 @@ app/
  ├── modal.tsx          // Info Overlay
 storage/
  └── sessionStorage.ts  // Local storage logic
+ ```
