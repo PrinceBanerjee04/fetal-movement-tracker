@@ -62,6 +62,7 @@ Each fetal movement session is stored as a structured object:
   durationSeconds: number, // Total time in seconds
   durationText: string     // Formatted time (MM:SS)
 }
+```
 
 ---
 
