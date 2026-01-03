@@ -63,6 +63,8 @@ Each fetal movement session is stored as a structured object:
   durationText: string     // Formatted time (MM:SS)
 }
 
+---
+
 ## ▶️ How to Run the Project Locally
 
 ### Prerequisites
