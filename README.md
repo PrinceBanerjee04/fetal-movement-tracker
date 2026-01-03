@@ -62,3 +62,43 @@ Each fetal movement session is stored as a structured object:
   durationSeconds: number, // Total time in seconds
   durationText: string     // Formatted time (MM:SS)
 }
+
+## ▶️ How to Run the Project Locally
+
+### Prerequisites
+- Node.js (v16 or above recommended)
+- npm
+- Expo CLI
+- Expo Go app (for running on a physical Android device)
+
+### Install Dependencies
+npm install
+
+### Start the App
+npx expo start
+
+Scan the QR code using the Expo Go app on Android or run on an Android emulator.
+
+---
+
+## 📦 APK Build (Android)
+
+The Android APK was generated using Expo EAS Build (Cloud Build).
+
+eas build -p android --profile preview
+
+- Build runs on Expo cloud servers
+- No Android Studio required
+- APK can be installed directly on an Android device
+
+---
+
+## 📁 Project Structure
+
+app/
+ ├── _layout.tsx        // Global navigation & headers
+ ├── index.tsx          // Home Screen
+ ├── counter.tsx        // Record DFM Screen
+ ├── modal.tsx          // Info Overlay
+storage/
+ └── sessionStorage.ts  // Local storage logic
