@@ -1,50 +1,64 @@
-# Welcome to your Expo app 👋
+# 📱 Daily Fetal Movement Tracker (DFM – Kick Counter)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native (Expo) mobile application that helps expectant mothers track daily fetal movements by recording the time taken to feel **10 fetal kicks**.  
+The app works **completely offline**, stores data locally, and closely follows the provided Figma designs.
 
-## Get started
+---
 
-1. Install dependencies
+## ✨ Features
 
-   ```bash
-   npm install
-   ```
+### 🏠 Home Screen
+- Displays a list of previously saved fetal movement records
+- Each record shows:
+  - Date (formatted)
+  - Time taken in minutes
+- Records persist even after app restarts
+- Static educational article section
+- “Record fetal movement” action button
 
-2. Start the app
+### ⏱ Record DFM Screen
+- Manual **start / pause** timer
+- Timer does **not** start automatically
+- User starts the timer when counting begins
+- User pauses the timer after completing 10 kicks
+- Save button enabled only after pausing
+- Ability to go back without saving
 
-   ```bash
-   npx expo start
-   ```
+### ℹ️ Information Overlay
+- Opens as a **centered overlay** (not a separate screen)
+- Current screen remains visible underneath with dimmed background
+- Step-by-step instructions for counting fetal movements
+- Alternating background colors between steps for better readability
+- Close button to dismiss the overlay
 
-In the output, you'll find options to open the app in a
+### 💾 Local Data Storage
+- Uses AsyncStorage
+- All data stored locally on the device
+- Automatically loads records on app startup
+- Sessions sorted by most recent first
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🧠 App Flow
 
-## Get a fresh project
+1. User opens the app → Home Screen
+2. Taps **Record fetal movement**
+3. Starts timer when fetal movement counting begins
+4. Pauses timer after 10 kicks
+5. Saves the session
+6. Saved session instantly appears on Home Screen
+7. App restart still shows all saved records
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
-```
+## 🗂 Data Structure
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Each fetal movement session is stored as a structured object:
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```ts
+{
+  id: string,              // Unique identifier
+  createdAt: number,       // Timestamp
+  durationSeconds: number, // Total time in seconds
+  durationText: string     // Formatted time (MM:SS)
+}
